@@ -7,8 +7,16 @@ import {
   BookOpen,
   CircleUser,
   LogIn,
+  Menu,
   Plus,
 } from "lucide-react"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 
 const navLinks = [
   { label: "Home", href: "/", icon: BookOpen },
@@ -20,84 +28,109 @@ const navLinks = [
 
 export default function Navbar() {
   return (
-    <header className="w-full border-b border-black/5 bg-white">
-      <nav className="mx-auto flex h-20 max-w-[1300px] items-center justify-between gap-6 px-6">
+    <header className="w-full border-b border-black/8 bg-white">
+      <nav className="relative mx-auto flex h-13 max-w-[1300px] items-center justify-between gap-6 px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
-            {/* <svg
-              viewBox="0 0 48 48"
-              className="size-9"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <defs>
-                <linearGradient
-                  id="booknook-logo-gradient"
-                  x1="0"
-                  y1="0"
-                  x2="1"
-                  y2="1"
-                >
-                  <stop offset="0%" stopColor="#4F9CF9" />
-                  <stop offset="55%" stopColor="#5B5BF6" />
-                  <stop offset="100%" stopColor="#7C3AED" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M4 11c5.8-3.9 13.3-3.5 18 1.2v26.3c-4.7-4.7-12.2-5.1-18-1.2V11Z"
-                fill="url(#booknook-logo-gradient)"
-              />
-              <path
-                d="M44 11c-5.8-3.9-13.3-3.5-18 1.2v26.3c4.7-4.7 12.2-5.1 18-1.2V11Z"
-                fill="url(#booknook-logo-gradient)"
-              />
-              <path
-                d="M39 1.5l1.5 4.2 4.2 1.5-4.2 1.5L39 12.9l-1.5-4.2-4.2-1.5 4.2-1.5L39 1.5Z"
-                fill="#8B5CF6"
-              />
-            </svg> */}
+           
              <Image
       src="/booknook-logo.webp"
       alt="BookNook Logo"
       width={150}
       height={40}
       priority
-      className="object-contain"
+      className="h-8 w-auto object-contain sm:h-9"
     />
-          {/* <span className="text-[26px] font-extrabold tracking-tight text-[#2b1a5e]">
-            BookNook
-          </span> */}
+
         </Link>
 
-        <ul className="hidden items-center gap-9 lg:flex">
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 xl:flex">
           {navLinks.map(({ label, href, icon: Icon }) => (
             <li key={href}>
               <Link
                 href={href}
-                className="flex items-center gap-2 text-[15px] text-slate-800 transition-colors hover:text-violet-700"
+                className="flex items-center gap-1 text-[13px] text-slate-800 transition-colors hover:text-violet-700"
               >
-                <Icon className="size-[18px]" strokeWidth={1.75} />
+                <Icon className="size-[15px]" strokeWidth={1.75} />
                 {label}
               </Link>
             </li>
           ))}
         </ul>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <Link
             href="/login"
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#5B21F0] px-4 text-sm font-medium text-white transition-colors hover:bg-[#4c17d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
+            className="inline-flex h-8 items-center gap-2 rounded-lg bg-[#5B21F0] px-2 text-sm font-medium text-white transition-colors hover:bg-[#4c17d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
           >
             <LogIn className="size-[18px]" strokeWidth={1.75} />
             Login
           </Link>
           <Link
             href="/register"
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#5B21F0] px-4 text-sm font-medium text-[#4c17d6] transition-colors hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
+            className="inline-flex h-8 items-center gap-2 rounded-lg border border-[#5B21F0] px-2 text-sm font-medium text-[#4c17d6] transition-colors hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
           >
             <CircleUser className="size-[18px]" strokeWidth={1.75} />
             Register
           </Link>
         </div>
+
+        <Sheet>
+          <SheetTrigger
+            aria-label="Open navigation menu"
+            className="grid size-10 shrink-0 place-items-center rounded-lg text-slate-800 transition-colors hover:bg-violet-50 hover:text-violet-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0] xl:hidden"
+          >
+            <Menu className="size-6" strokeWidth={1.75} />
+          </SheetTrigger>
+          <SheetContent side="right" className="p-0">
+            <SheetHeader className="border-b border-black/8 px-6 py-5">
+              <SheetTitle>
+                <Link href="/" className="inline-flex">
+                  <Image
+                    src="/booknook-logo.webp"
+                    alt="BookNook Logo"
+                    width={150}
+                    height={40}
+                    priority
+                    className="h-8 w-auto object-contain"
+                  />
+                </Link>
+              </SheetTitle>
+            </SheetHeader>
+
+            <nav className="px-4 py-6" aria-label="Mobile navigation">
+              <ul className="space-y-1">
+                {navLinks.map(({ label, href, icon: Icon }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="flex items-center gap-3 rounded-lg px-3 py-3 text-[15px] font-medium text-slate-800 transition-colors hover:bg-violet-50 hover:text-violet-700"
+                    >
+                      <Icon className="size-[18px]" strokeWidth={1.75} />
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 grid grid-cols-2 gap-3 border-t border-black/8 pt-6">
+                <Link
+                  href="/login"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#5B21F0] px-3 text-sm font-medium text-white transition-colors hover:bg-[#4c17d6]"
+                >
+                  <LogIn className="size-[18px]" strokeWidth={1.75} />
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#5B21F0] px-3 text-sm font-medium text-[#4c17d6] transition-colors hover:bg-violet-50"
+                >
+                  <CircleUser className="size-[18px]" strokeWidth={1.75} />
+                  Register
+                </Link>
+              </div>
+            </nav>
+          </SheetContent>
+        </Sheet>
       </nav>
     </header>
   )

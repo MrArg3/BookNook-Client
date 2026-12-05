@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react"
 export default function Hero() {
   return (
     <section className="px-4 pt-5 pb-16 sm:px-6">
-      <div className="relative mx-auto flex min-h-[585px] max-w-[1830px] items-center overflow-hidden rounded-3xl bg-[#6b665c]">
+      <div className="relative mx-auto flex min-h-[450px] max-w-[1830px] items-center overflow-hidden rounded-3xl bg-[#6b665c]">
         <Image
           src="/hero-banner.jpg"
           alt=""
@@ -22,7 +22,7 @@ export default function Hero() {
             Read &bull; Learn &bull; Grow
           </p>
 
-          <h1 className="mt-6 max-w-[720px] font-heading text-5xl leading-[1.15] font-bold tracking-tight text-white sm:text-6xl lg:text-[4.75rem]">
+          <h1 className="mt-5 max-w-[720px] font-heading text-4xl leading-[1.15] font-bold tracking-tight text-white sm:text-6xl lg:text-[4rem]">
             Discover a World of Books
           </h1>
 
@@ -33,7 +33,7 @@ export default function Hero() {
 
           <Link
             href="/books"
-            className="mt-10 inline-flex h-14 items-center gap-3 rounded-full bg-[#FFD60A] px-9 text-base font-semibold text-[#151515] transition-colors hover:bg-[#f2c800] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-[#FFD60A] px-6 text-base font-semibold text-[#151515] transition-colors hover:bg-[#f2c800] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             Browse Books
             <ArrowRight className="size-5" strokeWidth={2.25} />

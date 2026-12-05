@@ -1,0 +1,36 @@
+ {/* <svg
+              viewBox="0 0 48 48"
+              className="size-9"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <linearGradient
+                  id="booknook-logo-gradient"
+                  x1="0"
+                  y1="0"
+                  x2="1"
+                  y2="1"
+                >
+                  <stop offset="0%" stopColor="#4F9CF9" />
+                  <stop offset="55%" stopColor="#5B5BF6" />
+                  <stop offset="100%" stopColor="#7C3AED" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M4 11c5.8-3.9 13.3-3.5 18 1.2v26.3c-4.7-4.7-12.2-5.1-18-1.2V11Z"
+                fill="url(#booknook-logo-gradient)"
+              />
+              <path
+                d="M44 11c-5.8-3.9-13.3-3.5-18 1.2v26.3c4.7-4.7 12.2-5.1 18-1.2V11Z"
+                fill="url(#booknook-logo-gradient)"
+              />
+              <path
+                d="M39 1.5l1.5 4.2 4.2 1.5-4.2 1.5L39 12.9l-1.5-4.2-4.2-1.5 4.2-1.5L39 1.5Z"
+                fill="#8B5CF6"
+              />
+            </svg> */}
+
+                      {/* <span className="text-[26px] font-extrabold tracking-tight text-[#2b1a5e]">
+            BookNook
+          </span> */}
