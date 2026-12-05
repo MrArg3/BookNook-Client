@@ -11,22 +11,20 @@ export function NewArrivalsLoading() {
       aria-label="Loading new arrivals"
     >
       <div className="mx-auto w-full max-w-[1300px]">
-        <div className="flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-2xl bg-violet-50 text-violet-700">
-            <LoaderCircle className="size-6 animate-spin" aria-hidden="true" />
-          </span>
-          <div>
-            <p className="text-[12px] font-bold tracking-[0.18em] text-[#5B21F0] uppercase">
-              Fresh from the shelves
-            </p>
-            <h2 className="mt-1 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
-              New Arrivals
-            </h2>
-          </div>
+        <div className="text-center">
+          <p className="text-[12px] font-bold tracking-[0.18em] text-[#5B21F0] uppercase">
+            Fresh from the shelves
+          </p>
+          <h2 className="mt-1 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
+            New Arrivals
+          </h2>
         </div>
-        <p className="mt-4 text-sm text-slate-600" role="status">
+        <p className="mt-4 text-center text-sm text-slate-600" role="status">
           Gathering the latest reads for you...
         </p>
+        <span className="mx-auto mt-3 grid size-11 place-items-center rounded-2xl bg-violet-50 text-violet-700">
+          <LoaderCircle className="size-6 animate-spin" aria-hidden="true" />
+        </span>
 
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 3 }, (_, index) => (
