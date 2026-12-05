@@ -139,14 +139,13 @@ export default function RegisterPage() {
 
         <p className="mt-8 text-center text-[14px] leading-relaxed text-[#6b7280]">
           By clicking continue, you agree to our{" "}
-          <Link href="/terms" className="underline hover:text-[#374151]">
+          <Link href="#" className="underline hover:text-[#374151]">
             Terms of Service
           </Link>{" "}
           and{" "}
-          <Link href="/privacy" className="underline hover:text-[#374151]">
+          <Link href="#" className="underline hover:text-[#374151]">
             Privacy Policy
           </Link>
-          .
         </p>
       </div>
     </main>

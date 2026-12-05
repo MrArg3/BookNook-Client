@@ -128,3 +128,158 @@
     @apply font-sans;
   }
 }
+
+/* Hero slider (Swiper) */
+.hero-swiper {
+  --swiper-pagination-bottom: 24px;
+  --swiper-pagination-color: #ffd60a;
+  --swiper-pagination-bullet-inactive-color: #ffffff;
+  --swiper-pagination-bullet-inactive-opacity: 0.45;
+  --swiper-navigation-color: #ffffff;
+  --swiper-navigation-size: 12px;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  width: 28px;
+  height: 10px;
+  border-radius: 9999px;
+}
+
+.hero-swiper .swiper-button-prev,
+.hero-swiper .swiper-button-next {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease;
+}
+
+.hero-swiper .swiper-button-prev:hover,
+.hero-swiper .swiper-button-next:hover {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.hero-swiper .swiper-button-prev::before,
+.hero-swiper .swiper-button-next::before {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero-swiper .swiper-button-prev {
+  left: 20px;
+}
+
+.hero-swiper .swiper-button-next {
+  right: 20px;
+}
+
+@media (max-width: 640px) {
+  .hero-swiper .swiper-button-prev,
+  .hero-swiper .swiper-button-next {
+    display: none;
+  }
+}
+
+@keyframes book-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+}
+
+@keyframes book-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: scaleX(0.82);
+    opacity: 0.1;
+  }
+}
+
+@keyframes sparkle-pop {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes page-flip {
+  0%,
+  100% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(-18deg);
+  }
+}
+
+.empty-book-float {
+  animation: book-float 3.6s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.empty-book-shadow {
+  animation: book-shadow 3.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.empty-sparkle {
+  animation: sparkle-pop 2.4s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.empty-sparkle-delay-1 {
+  animation-delay: 0.4s;
+}
+
+.empty-sparkle-delay-2 {
+  animation-delay: 0.9s;
+}
+
+.empty-sparkle-delay-3 {
+  animation-delay: 1.4s;
+}
+
+.empty-page-flip {
+  animation: page-flip 2.8s ease-in-out infinite;
+  transform-origin: 200px 210px;
+}
+
+/* Book cards */
+@keyframes book-card-in {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.book-card-in {
+  animation: book-card-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-card-in {
+    animation: none;
+  }
+}

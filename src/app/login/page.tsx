@@ -103,7 +103,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-6 text-center font-serif text-[15.5px] text-[#4b5563]">
-          New to BookNook?{" "}
+          Don&apos;t have an account?{" "}
           <Link
             href="/register"
             className="font-sans text-[#6d28d9] hover:underline"

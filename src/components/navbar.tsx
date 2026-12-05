@@ -20,10 +20,10 @@ import {
 
 const navLinks = [
   { label: "Home", href: "/", icon: BookOpen },
-  { label: "Library", href: "/books", icon: BookMarked },
-  { label: "Share a Book", href: "/books/add", icon: Plus },
-  { label: "My Shelf", href: "/my-books", icon: CircleUser },
-  { label: "Current Loans", href: "/my-borrows", icon: ArrowLeftRight },
+  { label: "All Books", href: "/books", icon: BookMarked },
+  { label: "Add Book", href: "/books/add", icon: Plus },
+  { label: "My Books", href: "/my-books", icon: CircleUser },
+  { label: "My Borrows", href: "/my-borrows", icon: ArrowLeftRight },
 ]
 
 export default function Navbar() {
@@ -63,14 +63,14 @@ export default function Navbar() {
             className="inline-flex h-8 items-center gap-2 rounded-lg bg-[#5B21F0] px-2 text-sm font-medium text-white transition-colors hover:bg-[#4c17d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
           >
             <LogIn className="size-[18px]" strokeWidth={1.75} />
-            Sign In
+            Login
           </Link>
           <Link
             href="/register"
             className="inline-flex h-8 items-center gap-2 rounded-lg border border-[#5B21F0] px-2 text-sm font-medium text-[#4c17d6] transition-colors hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
           >
             <CircleUser className="size-[18px]" strokeWidth={1.75} />
-            Join
+            Register
           </Link>
         </div>
 
@@ -118,14 +118,14 @@ export default function Navbar() {
                   className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#5B21F0] px-3 text-sm font-medium text-white transition-colors hover:bg-[#4c17d6]"
                 >
                   <LogIn className="size-[18px]" strokeWidth={1.75} />
-                  Sign In
+                  Login
                 </Link>
                 <Link
                   href="/register"
                   className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#5B21F0] px-3 text-sm font-medium text-[#4c17d6] transition-colors hover:bg-violet-50"
                 >
                   <CircleUser className="size-[18px]" strokeWidth={1.75} />
-                  Join
+                  Register
                 </Link>
               </div>
             </nav>

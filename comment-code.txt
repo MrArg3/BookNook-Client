@@ -34,3 +34,7 @@
                       {/* <span className="text-[26px] font-extrabold tracking-tight text-[#2b1a5e]">
             BookNook
           </span> */}
+
+
+
+          Banner / Hero: Make a slider with Swiper.js. Add a minimum of 3 slides. Each slide has a title, a short text and a “Browse Books” button. The button goes to the All Books page.

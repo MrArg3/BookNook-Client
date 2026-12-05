@@ -81,7 +81,7 @@ export default function Footer() {
       </div>
 
       <div className="relative mx-auto w-full max-w-[1300px] px-6">
-        <div className="grid gap-12 pt-24 pb-16 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-white/10">
+        <div className="grid gap-12 pt-5 pb-16 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-white/10">
           {/* Brand */}
           <div className="lg:pr-10">
             <Link href="/" className="inline-flex items-center">
@@ -90,7 +90,7 @@ export default function Footer() {
                 alt="BookNook Logo"
                 width={150}
                 height={40}
-                className="h-9 w-auto object-contain brightness-0 invert"
+                className="h-9 w-auto object-contain  invert"
               />
             </Link>
 
@@ -114,7 +114,7 @@ export default function Footer() {
                 />
               </span>
               <h2 className="font-alt text-xl font-bold text-white">
-                Reach Our Team
+                Contact Us
               </h2>
             </div>
 
