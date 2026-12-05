@@ -1,53 +1,54 @@
+import Image from "next/image"
 import { Star } from "lucide-react"
 
 const reviews = [
   {
     id: 1,
-    name: "Ayesha Rahman",
-    role: "Book Enthusiast",
-    initials: "AR",
+    name: "Emma Caldwell",
+    role: "Weekend Reader",
+    image: "/reader-emma.jpg",
     quote:
-      "“BookNook has completely changed the way I read. The collection is amazing and finding new books is so easy!”",
+      "“I can move from a quick recommendation to my next read without feeling overwhelmed. The catalog feels organized around real curiosity.”",
   },
   {
     id: 2,
-    name: "Rafiul Islam",
-    role: "Regular Reader",
-    initials: "RI",
+    name: "Daniel Brooks",
+    role: "Local Book Club Member",
+    image: "/reader-daniel.jpg",
     quote:
-      "“A simple and beautiful platform with a great collection of books. I love how easy it is to discover something new.”",
+      "“It makes planning our monthly picks much easier. I like that each search shows enough to decide without scrolling forever.”",
   },
   {
     id: 3,
-    name: "Nusrat Jahan",
-    role: "Student",
-    initials: "NJ",
+    name: "Sophia Martinez",
+    role: "Graduate Student",
+    image: "/reader-sophia.jpg",
     quote:
-      "“The borrowing process is simple, and there are so many interesting books to choose from. Highly recommended!”",
+      "“Checking out titles is straightforward, and the account page keeps my active loans easy to track between busy weeks.”",
   },
 ]
 
 export default function Reviews() {
   return (
     <section className="bg-[#faf9f7] px-4 py-16 sm:px-6 sm:py-20">
-      <div className="mx-auto w-full max-w-[1600px]">
+      <div className="mx-auto w-full max-w-[1300px]">
         <p className="text-center text-[12px] font-bold tracking-[0.18em] text-[#5B21F0] uppercase">
-          What Readers Say
+          From the Reading Room
         </p>
 
         <h2 className="mt-4 text-center font-heading text-[38px] leading-tight font-bold text-[#111111] sm:text-[42px]">
-          Loved by Our Readers
+          Notes from Our Community
         </h2>
 
         <p className="mt-5 text-center font-serif text-[17px] text-[#6b7280]">
-          See what our readers have to say about their experience with BookNook.
+          Practical perspectives from readers using BookNook day to day.
         </p>
 
         <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {reviews.map(({ id, name, role, initials, quote }) => (
+          {reviews.map(({ id, name, role, image, quote }) => (
             <article
               key={id}
-              className="flex min-h-[330px] flex-col rounded-2xl border border-[#ececec] bg-white p-9 pb-20 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+              className="flex min-h-[330px] flex-col rounded-2xl border border-[#ececec] bg-white p-9 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
             >
               <div
                 className="flex items-center gap-1"
@@ -68,9 +69,13 @@ export default function Reviews() {
               </p>
 
               <div className="mt-auto flex items-center gap-4 pt-14">
-                <span className="grid size-14 shrink-0 place-items-center rounded-full bg-[#5B45E8] text-[15px] font-semibold text-white">
-                  {initials}
-                </span>
+                <Image
+                  src={image}
+                  alt={`${name} profile`}
+                  width={56}
+                  height={56}
+                  className="size-14 shrink-0 rounded-full object-cover"
+                />
                 <div>
                   <p className="font-serif text-[17px] font-bold text-[#171717]">
                     {name}

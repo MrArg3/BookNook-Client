@@ -20,9 +20,9 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "BookNook — Discover a World of Books",
+  title: "BookNook — Stories for Every Chapter",
   description:
-    "Explore amazing stories, expand your knowledge, and find your next favorite book.",
+    "Browse curated collections, reserve titles, and keep your reading plans organized.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

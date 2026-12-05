@@ -19,23 +19,23 @@ export default function Hero() {
 
         <div className="relative z-10 w-full max-w-[920px] px-8 py-16 sm:px-12 lg:px-20">
           <p className="font-mono text-[15px] font-semibold tracking-[0.42em] text-[#f5c24b] uppercase">
-            Read &bull; Learn &bull; Grow
+            Pick up &bull; Settle in &bull; Escape
           </p>
 
           <h1 className="mt-5 max-w-[720px] font-heading text-4xl leading-[1.15] font-bold tracking-tight text-white sm:text-6xl lg:text-[4rem]">
-            Discover a World of Books
+            Stories for Every Chapter
           </h1>
 
           <p className="mt-7 max-w-[760px] text-[20px] leading-relaxed text-white/90">
-            Explore amazing stories, expand your knowledge, and find your next
-            favorite book.
+            Browse thoughtful collections, meet unfamiliar voices, and keep the
+            books you want to revisit close at hand.
           </p>
 
           <Link
             href="/books"
             className="mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-[#FFD60A] px-6 text-base font-semibold text-[#151515] transition-colors hover:bg-[#f2c800] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            Browse Books
+            Explore the Library
             <ArrowRight className="size-5" strokeWidth={2.25} />
           </Link>
         </div>

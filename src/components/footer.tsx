@@ -94,12 +94,12 @@ export default function Footer() {
               />
             </Link>
 
-            <h2 className="mt-8 font-serif text-xl font-bold text-white">
-              Discover. Borrow. Read.
+            <h2 className="mt-8 font-alt text-xl font-bold text-white">
+              Find it. Borrow it. Make time for it.
             </h2>
             <p className="mt-5 max-w-[490px] font-serif text-[15.5px] leading-8 text-[#c9bfd6]">
-              Your next great read is just a click away. Explore a world of
-              books, discover new stories, and share your love for reading.
+              A calm place to explore the library, organize your reading list,
+              and follow a title from discovery to your hands.
             </p>
           </div>
 
@@ -113,15 +113,15 @@ export default function Footer() {
                   aria-hidden="true"
                 />
               </span>
-              <h2 className="font-serif text-2xl font-bold text-white">
-                Contact Us
+              <h2 className="font-alt text-xl font-bold text-white">
+                Reach Our Team
               </h2>
             </div>
 
             <ul className="mt-10 space-y-7 font-serif text-[15.5px] text-white/85">
               <li>
                 <Link
-                  href="mailto:booknook@gmail.com"
+                  href="mailto:hello@booknook.com"
                   className="flex items-center gap-4 transition-colors hover:text-violet-300"
                 >
                   <Mail
@@ -153,8 +153,8 @@ export default function Footer() {
                   aria-hidden="true"
                 />
               </span>
-              <h2 className="font-serif text-2xl font-bold text-white">
-                Follow Us
+              <h2 className="font-alt text-xl font-bold text-white">
+                Stay connected with us!
               </h2>
             </div>
 
@@ -175,7 +175,7 @@ export default function Footer() {
             </ul>
 
             <p className="mt-8 max-w-[380px] font-serif text-[15.5px] leading-8 text-[#c9bfd6]">
-              Stay connected with us and never miss an update.
+              Follow new arrivals and reading highlights across our channels.
             </p>
           </div>
         </div>
@@ -189,14 +189,14 @@ export default function Footer() {
             >
               BookNook
             </Link>
-            . All Rights Reserved.
+            . Rights Reserved.
           </p>
           <p className="flex items-center gap-2 italic">
             <Heart
-              className="size-4 fill-[#f6850b] text-[#f6850b]"
+              className="size-4 fill-red-500 text-red-500"
               aria-hidden="true"
             />
-            Read More. Grow More.
+            Turn the page, keep the question.
           </p>
         </div>
       </div>

@@ -5,7 +5,7 @@ import GoogleIcon from "@/components/google-icon"
 
 export const metadata: Metadata = {
   title: "Register — BookNook",
-  description: "Create your BookNook account.",
+  description: "Create an account to borrow and organize books at BookNook.",
 }
 
 const fieldClassName =
@@ -18,7 +18,7 @@ export default function RegisterPage() {
         <div className="rounded-2xl border border-black/5 bg-white px-6 pt-12 pb-6 shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
           <div className="flex items-center justify-center gap-3">
             <h1 className="font-heading text-[28px] font-bold text-[#171717]">
-              Welcome To
+              Start your shelf
             </h1>
             <Image
               src="/booknook-logo.webp"
@@ -31,7 +31,7 @@ export default function RegisterPage() {
           </div>
 
           <p className="mt-8 text-center font-serif text-[15.5px] text-[#6b7280]">
-            Login with your Google account
+            Sign up with your Google account
           </p>
 
           <div className="mt-6 flex justify-center">
@@ -40,13 +40,13 @@ export default function RegisterPage() {
               className="inline-flex h-9 items-center gap-2.5 rounded-lg border border-[#d1d5db] bg-white px-4 text-[15px] font-medium text-[#1f2937] shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
             >
               <GoogleIcon />
-              Login with Google
+              Continue with Google
             </button>
           </div>
 
           <div className="mt-4 h-px bg-[#e5e7eb]" />
           <p className="mt-3 text-center font-serif text-[16px] text-[#374151]">
-            Or continue with
+            Or enter your details
           </p>
 
           <form className="mt-2">
@@ -63,7 +63,7 @@ export default function RegisterPage() {
                   name="name"
                   type="text"
                   autoComplete="name"
-                  placeholder="John Doe"
+                  placeholder="Maya Wilson"
                   className={fieldClassName}
                 />
               </div>
@@ -80,7 +80,7 @@ export default function RegisterPage() {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="m@example.com"
+                  placeholder="maya@example.com"
                   className={fieldClassName}
                 />
               </div>
@@ -122,12 +122,12 @@ export default function RegisterPage() {
               type="submit"
               className="mt-6 h-11 w-full rounded-lg bg-[#5B21F0] text-[16px] font-medium text-white transition-colors hover:bg-[#4c17d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
             >
-              Register
+              Create Account
             </button>
           </form>
 
           <p className="mt-5 text-center font-serif text-[15.5px] text-[#4b5563]">
-            Have an account?{" "}
+            Already a member?{" "}
             <Link
               href="/login"
               className="font-sans text-[#6d28d9] hover:underline"
