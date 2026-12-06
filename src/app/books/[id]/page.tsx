@@ -35,15 +35,21 @@ async function BookDetails({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
+
   const requestHeaders = await headers()
   const session = await auth.api.getSession({ headers: requestHeaders })
 
-  if (!session) {
+  // const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/books/${id}`)
+
+
+  if (!session) { 
     redirect("/login")
   }
 
   const books = await getBooks()
   const book = books.find((item) => getBookId(item) === id)
+
+
 
   if (!book) {
     notFound()
