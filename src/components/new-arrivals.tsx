@@ -56,15 +56,17 @@ export default async function NewArrivals() {
   return (
     <section className="bg-white p-[5px]">
       <div className="mx-auto w-full max-w-[1300px]">
-        <p className="text-[12px] font-bold tracking-[0.18em] text-[#5B21F0] uppercase">
-          Fresh from the shelves
-        </p>
-        <h2 className="mt-3 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
-          New Arrivals
-        </h2>
-        <p className="mt-3 max-w-2xl font-serif text-base leading-relaxed text-slate-600 sm:text-lg">
-          Take a look at the latest books added to the collection.
-        </p>
+        <div className="text-center">
+          <p className="text-[12px] font-bold tracking-[0.18em] text-[#5B21F0] uppercase">
+            Fresh from the shelves
+          </p>
+          <h2 className="mt-3 font-heading text-3xl font-bold text-slate-900 sm:text-4xl">
+            New Arrivals
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl font-serif text-base leading-relaxed text-slate-600 sm:text-lg">
+            Take a look at the latest books added to the collection.
+          </p>
+        </div>
 
         {books.length > 0 ? (
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

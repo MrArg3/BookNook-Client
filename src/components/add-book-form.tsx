@@ -1,6 +1,7 @@
 "use client"
 
-import { Mail, Plus, User } from "lucide-react"
+import { LockKeyhole, Mail, Plus, User } from "lucide-react"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -27,22 +28,28 @@ const categories = [
   "Children's",
 ]
 
-export default function AddBookForm() {
+type AddBookFormProps = {
+  userName: string
+  userEmail: string
+}
+
+export default function AddBookForm({ userName, userEmail }: AddBookFormProps) {
   const toastManager = useToastManager()
+  const router = useRouter()
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     // Prevent the browser from reloading the page on submit
     event.preventDefault()
 
+    const form = event.currentTarget
     // Collect the submitted field values
-    const formData = new FormData(event.currentTarget)
+    const formData = new FormData(form)
     const bookTitle = String(formData.get("bookTitle") || "Your book")
     const bookData = {
       ...Object.fromEntries(formData.entries()),
       totalCopies: Number(formData.get("totalCopies")),
     }
 
-    http://localhost:7000/all-books
     try {
       const res = await fetch("http://localhost:7000/api-books", {
         method: "POST",
@@ -55,11 +62,13 @@ export default function AddBookForm() {
       const data = await readJsonResponse(res)
       console.log("Add book response:", data)
       console.log("Add book data form:", bookData)
+      form.reset()
       toastManager.add({
         title: "Book added successfully",
         description: `${bookTitle} has been added to the library.`,
         type: "success",
       })
+      router.refresh()
     } catch (error) {
       console.error("Failed to add book:", error)
     }
@@ -169,7 +178,7 @@ export default function AddBookForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="userName" className={labelClassName}>
-            User Name
+            Name
           </Label>
           <div className="relative">
             <User
@@ -181,15 +190,20 @@ export default function AddBookForm() {
               id="userName"
               name="userName"
               type="text"
-              defaultValue="Elliot alderson"
-              className={`${inputClassName} pl-8`}
+              defaultValue={userName}
+              readOnly
+              className={`${inputClassName} cursor-not-allowed bg-slate-50 pl-8 pr-8`}
+            />
+            <LockKeyhole
+              className="pointer-events-none absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="userMail" className={labelClassName}>
-            User Mail
+            Email
           </Label>
           <div className="relative">
             <Mail
@@ -201,8 +215,13 @@ export default function AddBookForm() {
               id="userMail"
               name="userMail"
               type="email"
-              defaultValue="elliot@gmail.com"
-              className={`${inputClassName} pl-8`}
+              defaultValue={userEmail}
+              readOnly
+              className={`${inputClassName} cursor-not-allowed bg-slate-50 pl-8 pr-8`}
+            />
+            <LockKeyhole
+              className="pointer-events-none absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
             />
           </div>
         </div>

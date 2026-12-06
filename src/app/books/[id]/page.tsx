@@ -1,9 +1,12 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { headers } from "next/headers"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import { ArrowLeft, BookOpen, Mail, UserRound } from "lucide-react"
+import BorrowBookDialog from "@/components/borrow-book-dialog"
 import { getBooks, getBookId } from "@/lib/books"
+import { auth } from "@/lib/auth"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 
@@ -32,7 +35,11 @@ async function BookDetails({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  const books = await getBooks()
+  const requestHeaders = await headers()
+  const [books, session] = await Promise.all([
+    getBooks(),
+    auth.api.getSession({ headers: requestHeaders }),
+  ])
   const book = books.find((item) => getBookId(item) === id)
 
   if (!book) {
@@ -132,12 +139,29 @@ async function BookDetails({
             <ArrowLeft className="size-4" strokeWidth={2} />
             Back to all books
           </Link>
-          <button
-            type="button"
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-[#5B21F0] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#4c17d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
-          >
-            Borrow This Book
-          </button>
+          {copiesLeft === 0 ? (
+            <button
+              type="button"
+              disabled
+              className="inline-flex h-10 cursor-not-allowed items-center justify-center rounded-lg bg-slate-300 px-4 text-sm font-semibold text-slate-600"
+            >
+              No Copies Available
+            </button>
+          ) : session ? (
+            <BorrowBookDialog
+              bookId={id}
+              bookTitle={title}
+              userName={session.user.name || session.user.email}
+              userEmail={session.user.email}
+            />
+          ) : (
+            <Link
+              href="/login"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-[#5B21F0] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#4c17d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
+            >
+              Log in to Borrow
+            </Link>
+          )}
         </div>
       </div>
     </div>

@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
+import { headers } from "next/headers"
+import { redirect } from "next/navigation"
 import { Card } from "@/components/ui/card"
 import AddBookForm from "@/components/add-book-form"
 import AddBookIllustration from "@/components/add-book-illustration"
+import { auth } from "@/lib/auth"
 
 export const metadata: Metadata = {
   title: "Add Book — BookNook",
@@ -9,6 +12,11 @@ export const metadata: Metadata = {
 }
 
 export default async function AddBookPage() {
+  const session = await auth.api.getSession({ headers: await headers() })
+
+  if (!session) {
+    redirect("/login")
+  }
 
   return (
     <main className="flex-1 bg-[#f7f7f8] px-4 py-6 sm:px-6">
@@ -18,7 +26,10 @@ export default async function AddBookPage() {
             <AddBookIllustration className="block w-full" />
           </div>
 
-          <AddBookForm />
+          <AddBookForm
+            userName={session.user.name}
+            userEmail={session.user.email}
+          />
         </div>
       </Card>
     </main>
