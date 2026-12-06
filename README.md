@@ -1,54 +1,95 @@
-# BookNook
+# 📚 BookNook — Online Book Library
 
-BookNook is an online book-library app where registered users can explore book
-listings, read book details, borrow available copies, and add books to the
-library. Users can also manage their own books and keep track of borrowed
-titles.
+**Discover, Borrow, and Manage Your Favorite Books.**
 
-## Live links
+BookNook is a modern online book library platform where readers can explore a collection of books, discover new arrivals, and manage their reading journey. Registered users can add books, borrow available copies, track borrowed books, and manage their personal book collections through an intuitive interface.
 
-- **Website:** [https://book-nook-client-alpha.vercel.app/](https://book-nook-client-alpha.vercel.app/)
-- **Books API:** [https://booknook-backend-tan.vercel.app/](https://booknook-backend-tan.vercel.app/)
+## 🌐 Live Demo
 
-## Features
+- **Live Website:** https://book-nook-client-alpha.vercel.app/
+- **Backend API:** https://booknook-backend-tan.vercel.app/
 
-- Browse the library and see the latest arrivals.
-- Register, sign in, and view your profile.
-- Request a password reset by email.
-- Add books to the library and manage your own listings.
-- Borrow available books for seven days and return them from **My Borrows**.
-- See a custom animated 404 page when a page cannot be found.
+## ✨ Key Features
 
-## Tech stack
+- **Explore Books:** Browse the complete book collection and discover the latest arrivals.
+- **User Authentication:** Secure registration and login with email and password using Better Auth.
+- **Password Recovery:** Reset forgotten passwords through email-based verification links.
+- **Book Management:** Add new books to the library and manage your own book listings.
+- **Book Details:** View detailed information about individual books.
+- **Borrowing System:** Borrow available books for a seven-day period.
+- **My Borrows:** Track borrowed books and return them directly from your personal dashboard.
+- **Personal Profile:** View your account information and manage your library experience.
+- **Responsive Design:** Enjoy a smooth browsing experience across different screen sizes.
+- **Custom 404 Page:** Get a visually engaging animated error page when visiting unavailable routes.
 
-- Next.js 16 App Router, React, and TypeScript
-- Tailwind CSS
-- Better Auth for email/password authentication
-- MongoDB for account, book, and borrow data
-- Express-based books API
+## 🛠️ Technology Stack
 
-## Getting started
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | Frontend framework and App Router |
+| React | Component-based user interface |
+| TypeScript | Type safety and maintainable code |
+| Tailwind CSS | Responsive styling and UI design |
+| Better Auth | User authentication and session management |
+| MongoDB | Database for users, books, and borrow records |
+| Express.js | Backend API development |
+| Resend | Password reset email delivery |
+| Vercel | Application deployment |
+
+## 📂 Application Routes
+
+| Route | Description |
+|---|---|
+| `/` | Homepage and latest arrivals |
+| `/books` | Browse all available books |
+| `/books/[id]` | View individual book details |
+| `/books/add` | Add a new book (Authentication required) |
+| `/my-books` | Manage your added books |
+| `/my-borrows` | View and return borrowed books |
+| `/profile` | View your account profile |
+| `/login` | Sign in to your account |
+| `/register` | Create a new account |
+| `/forgot-password` | Request a password reset |
+| `/reset-password` | Set a new password |
+
+## 🚀 Getting Started
+
+Follow these instructions to run BookNook locally.
 
 ### Prerequisites
 
-- Node.js and npm
-- A MongoDB database
-- The BookNook backend API, if you are using a local or alternate deployment
+Make sure you have the following installed:
 
-### Install and run
+- Node.js (LTS recommended)
+- npm
+- MongoDB database
+- BookNook backend API
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd BookNook
+```
+
+**3. Install dependencies**
 
 ```bash
 npm install
-npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+**4. Configure environment variables**
 
-### Environment variables
+Create a `.env.local` file in the root directory:
 
-Create a `.env.local` file in the project root and set:
-
-```dotenv
+```env
 NEXT_PUBLIC_BOOKS_API_URL=https://booknook-backend-tan.vercel.app
 MONGODB_URI=your_mongodb_connection_string
 BETTER_AUTH_SECRET=your_long_random_secret
@@ -57,39 +98,55 @@ RESEND_API_KEY=your_resend_api_key
 RESEND_FROM_EMAIL="BookNook <no-reply@your-verified-domain.com>"
 ```
 
-- `NEXT_PUBLIC_BOOKS_API_URL` is the backend API origin. The app uses it for the
-  books list, latest books, and adding books.
-- `MONGODB_URI` and `BETTER_AUTH_SECRET` are required for authentication and
-  MongoDB-backed features.
-- `BETTER_AUTH_URL` should match the site origin. Use the deployed website URL
-  in your production environment.
-- `RESEND_API_KEY` and `RESEND_FROM_EMAIL` are required to deliver password
-  reset emails. The sender address must be verified with Resend.
-
-Keep secrets in environment configuration; do not commit them to the repository.
-
-## Main pages
-
-| Route | Description |
-| --- | --- |
-| `/` | Home page and new arrivals |
-| `/books` | Browse the book collection |
-| `/books/[id]` | Book details (sign-in required) |
-| `/books/add` | Add a book (sign-in required) |
-| `/my-books` | Manage books you added |
-| `/my-borrows` | View and return borrowed books |
-| `/profile` | View your account profile |
-| `/login` | Sign in |
-| `/register` | Create an account |
-| `/forgot-password` | Request a password-reset email |
-| `/reset-password` | Set a new password from a reset link |
-
-## Useful commands
+**5. Start the development server**
 
 ```bash
-npm run dev       # Start the development server
-npm run build     # Build for production
-npm run start     # Start the production server
-npm run lint      # Run ESLint
-npx tsc --noEmit  # Check TypeScript types
+npm run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## ⚙️ Environment Variables
+
+| Variable | Description |
+|---|---|
+| `NEXT_PUBLIC_BOOKS_API_URL` | Backend API base URL |
+| `MONGODB_URI` | MongoDB connection string |
+| `BETTER_AUTH_SECRET` | Secret key for Better Auth |
+| `BETTER_AUTH_URL` | Application's base URL |
+| `RESEND_API_KEY` | Resend API key for email delivery |
+| `RESEND_FROM_EMAIL` | Verified sender email address |
+
+**Important:** Never expose secret keys or database credentials. Keep them in environment variables and never commit your `.env.local` file to GitHub.
+
+For production deployment, configure the environment variables in your hosting provider and update `BETTER_AUTH_URL` to your deployed website URL.
+
+## 📜 Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the application for production |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint |
+| `npx tsc --noEmit` | Check TypeScript types |
+
+## 🔒 Authentication & Security
+
+- Authentication and session management powered by Better Auth.
+- MongoDB-backed user and application data.
+- Protected pages and user-specific book management.
+- Email-based password recovery using Resend.
+- Environment-based configuration for sensitive credentials.
+
+## 👨‍💻 Developer
+
+**BookNook** — An online library management platform built to make discovering, borrowing, and managing books easier.
+
+---
+
+<p align="center">
+  Made with ❤️ and ☕
+  <br />
+  <strong>BookNook — Your Library, Anywhere.</strong>
+</p>
