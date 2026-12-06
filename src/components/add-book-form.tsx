@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { LockKeyhole, Mail, Plus, User } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -9,6 +10,7 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Textarea } from "@/components/ui/textarea"
 import { useToastManager } from "@/components/ui/toast"
 import { readJsonResponse } from "@/lib/api-response"
+import { BOOKS_API_BASE_URL } from "@/lib/book-api"
 
 const labelClassName = "font-serif text-[14px] leading-normal font-medium"
 
@@ -36,22 +38,28 @@ type AddBookFormProps = {
 export default function AddBookForm({ userName, userEmail }: AddBookFormProps) {
   const toastManager = useToastManager()
   const router = useRouter()
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    // Prevent the browser from reloading the page on submit
     event.preventDefault()
-
     const form = event.currentTarget
-    // Collect the submitted field values
-    const formData = new FormData(form)
-    const bookTitle = String(formData.get("bookTitle") || "Your book")
-    const bookData = {
-      ...Object.fromEntries(formData.entries()),
-      totalCopies: Number(formData.get("totalCopies")),
-    }
+    setIsSubmitting(true)
 
     try {
-      const res = await fetch("http://localhost:7000/api-books", {
+      const formData = new FormData(form)
+      const bookTitle = String(formData.get("bookTitle") || "Your book")
+      const bookData = {
+        bookTitle,
+        authorName: String(formData.get("authorName") || ""),
+        category: String(formData.get("category") || ""),
+        totalCopies: Number(formData.get("totalCopies")),
+        bookImage: String(formData.get("bookImage") || "").trim(),
+        description: String(formData.get("description") || ""),
+        userName: String(formData.get("userName") || ""),
+        userMail: String(formData.get("userMail") || ""),
+      }
+
+      const res = await fetch(`${BOOKS_API_BASE_URL}/api/books`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -61,7 +69,6 @@ export default function AddBookForm({ userName, userEmail }: AddBookFormProps) {
 
       const data = await readJsonResponse(res)
       console.log("Add book response:", data)
-      console.log("Add book data form:", bookData)
       form.reset()
       toastManager.add({
         title: "Book added successfully",
@@ -71,14 +78,15 @@ export default function AddBookForm({ userName, userEmail }: AddBookFormProps) {
       router.refresh()
     } catch (error) {
       console.error("Failed to add book:", error)
+      toastManager.add({
+        title: "Unable to add book",
+        description:
+          error instanceof Error ? error.message : "Please try again.",
+        type: "error",
+      })
+    } finally {
+      setIsSubmitting(false)
     }
-
-    // Next step: send bookData to your API route to save it in the database, e.g.
-    // const res = await fetch("/api/books", {
-    //   method: "POST",
-    //   headers: { "Content-Type": "application/json" },
-    //   body: JSON.stringify(bookData),
-    // })
   }
 
   return (
@@ -158,7 +166,7 @@ export default function AddBookForm({ userName, userEmail }: AddBookFormProps) {
           id="bookImage"
           name="bookImage"
           type="url"
-          placeholder="https://example.com/image.jpg"
+          placeholder="https://example.com/book-cover.jpg"
           className={inputClassName}
         />
       </div>
@@ -230,10 +238,11 @@ export default function AddBookForm({ userName, userEmail }: AddBookFormProps) {
       <Button
         type="submit"
         size="lg"
+        disabled={isSubmitting}
         className="h-9 w-full bg-[#4B21F0] px-4 text-[14px] text-white hover:bg-[#3f16dc]"
       >
         <Plus className="size-4" aria-hidden="true" />
-        Add Book
+        {isSubmitting ? "Adding book..." : "Add Book"}
       </Button>
     </form>
   )

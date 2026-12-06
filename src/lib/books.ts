@@ -1,5 +1,6 @@
 import { connection } from "next/server"
 import { readJsonResponse } from "@/lib/api-response"
+import { BOOKS_API_BASE_URL } from "@/lib/book-api"
 
 export type Book = {
   _id?: string
@@ -19,8 +20,8 @@ export type Book = {
   availableCopies?: number
 }
 
-const BOOKS_API_URL = "http://localhost:7000/all-books"
-const LATEST_BOOKS_API_URL = "http://localhost:7000/latest-books"
+const BOOKS_API_URL = `${BOOKS_API_BASE_URL}/api/books`
+const LATEST_BOOKS_API_URL = `${BOOKS_API_BASE_URL}/api/books/latest`
 
 function parseBooks(data: unknown): Book[] {
   if (Array.isArray(data)) return data as Book[]

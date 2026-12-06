@@ -262,6 +262,64 @@
   transform-origin: 200px 210px;
 }
 
+@keyframes not-found-orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes not-found-card-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+
+@keyframes not-found-lens-search {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  50% {
+    transform: translate(-8px, 7px) rotate(-9deg);
+  }
+}
+
+@keyframes not-found-sparkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    scale: 0.8;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+.not-found-orbit {
+  animation: not-found-orbit 24s linear infinite;
+}
+
+.not-found-card {
+  animation: not-found-card-float 3.4s ease-in-out infinite;
+}
+
+.not-found-lens {
+  animation: not-found-lens-search 3.4s ease-in-out infinite;
+}
+
+.not-found-sparkle {
+  animation: not-found-sparkle 2.1s ease-in-out infinite;
+}
+
+.not-found-sparkle-delay {
+  animation-delay: 0.7s;
+}
+
 /* Book cards */
 @keyframes book-card-in {
   0% {
@@ -280,6 +338,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .book-card-in {
+    animation: none;
+  }
+
+  .not-found-orbit,
+  .not-found-card,
+  .not-found-lens,
+  .not-found-sparkle {
     animation: none;
   }
 }
