@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { headers } from "next/headers"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { Suspense } from "react"
 import { ArrowLeft, BookOpen, Mail, UserRound } from "lucide-react"
 import BorrowBookDialog from "@/components/borrow-book-dialog"
@@ -36,10 +36,13 @@ async function BookDetails({
 }) {
   const { id } = await params
   const requestHeaders = await headers()
-  const [books, session] = await Promise.all([
-    getBooks(),
-    auth.api.getSession({ headers: requestHeaders }),
-  ])
+  const session = await auth.api.getSession({ headers: requestHeaders })
+
+  if (!session) {
+    redirect("/login")
+  }
+
+  const books = await getBooks()
   const book = books.find((item) => getBookId(item) === id)
 
   if (!book) {
@@ -147,20 +150,13 @@ async function BookDetails({
             >
               No Copies Available
             </button>
-          ) : session ? (
+          ) : (
             <BorrowBookDialog
               bookId={id}
               bookTitle={title}
               userName={session.user.name || session.user.email}
               userEmail={session.user.email}
             />
-          ) : (
-            <Link
-              href="/login"
-              className="inline-flex h-10 items-center justify-center rounded-lg bg-[#5B21F0] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#4c17d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
-            >
-              Log in to Borrow
-            </Link>
           )}
         </div>
       </div>

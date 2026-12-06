@@ -74,7 +74,7 @@ export default function RegisterForm() {
             name="name"
             type="text"
             autoComplete="name"
-            placeholder="Maya Wilson"
+            placeholder="Kevin Wilson"
             required
             className={fieldClassName}
           />
@@ -92,7 +92,7 @@ export default function RegisterForm() {
             name="email"
             type="email"
             autoComplete="email"
-            placeholder="maya@example.com"
+            placeholder="kevin@example.com"
             required
             className={fieldClassName}
           />
@@ -126,11 +126,17 @@ export default function RegisterForm() {
             name="password"
             type="password"
             autoComplete="new-password"
-            minLength={8}
+            minLength={6}
+            pattern="(?=.*[a-z])(?=.*[A-Z]).{6,}"
+            title="Use at least 6 characters, including an uppercase and a lowercase letter."
             required
             className={fieldClassName}
           />
-          <p className="mt-1 text-xs text-[#6b7280]">Use at least 8 characters.</p>
+          <ul className="mt-2 space-y-1 text-xs text-[#6b7280]">
+            <li>Must have an uppercase letter in the password</li>
+            <li>Must have a lowercase letter in the password</li>
+            <li>Length must be at least 6 characters</li>
+          </ul>
         </div>
       </div>
 

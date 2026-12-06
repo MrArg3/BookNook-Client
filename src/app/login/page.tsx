@@ -14,7 +14,7 @@ export default function LoginPage() {
     <main className="flex flex-1 items-center justify-center bg-[#f4f4f5] px-4 py-12">
       <div className="w-full max-w-[420px] rounded-2xl border border-black/5 bg-white px-10 py-9 shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
         <h1 className="text-center font-heading text-[30px] font-bold text-[#171717]">
-          Good to see you
+          Log In
         </h1>
 
         <div className="mt-9 flex items-center justify-center">

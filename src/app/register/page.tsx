@@ -14,9 +14,9 @@ export default function RegisterPage() {
     <main className="flex flex-1 items-center justify-center bg-[#f4f4f5] px-4 py-10">
       <div className="w-full max-w-[480px]">
         <div className="rounded-2xl border border-black/5 bg-white px-6 pt-12 pb-6 shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex flex-col items-center justify-center gap-3">
             <h1 className="font-heading text-[28px] font-bold text-[#171717]">
-              Start your shelf
+              Register
             </h1>
             <Image
               src="/booknook-logo.webp"
