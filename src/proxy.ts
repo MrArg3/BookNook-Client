@@ -7,7 +7,6 @@ export async function proxy(request: NextRequest) {
     headers: request.headers,
   })
 
-  console.log(session, "Session found:", Boolean(session))
   const user = session?.user
   if (!user) {
      return Response.redirect(new URL('/login', request.url))

@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth"
 import { APIError, createAuthMiddleware } from "better-auth/api"
+import { jwt } from "better-auth/plugins"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 import { MongoClient } from "mongodb"
 
@@ -26,6 +27,24 @@ export const auth = betterAuth({
   baseURL: authUrl,
   secret: authSecret,
   database: mongodbAdapter(db, { client }),
+  plugins: [
+    jwt({
+      jwt: {
+        audience: "booknook-api",
+        definePayload: ({ user }) => ({
+          email: user.email,
+          name: user.name,
+        }),
+      },
+    }),
+  ],
+  session: {
+    cookieCache: {
+      enabled: true,
+      strategy: "jwt",
+      maxAge: 7 * 24 * 60 * 60,
+    },
+  },
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
