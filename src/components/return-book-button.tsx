@@ -4,6 +4,8 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { useToastManager } from "@/components/ui/toast"
 import { readJsonResponse } from "@/lib/api-response"
+import { BOOKS_API_BASE_URL } from "@/lib/book-api"
+import { getTokenFromClient } from "@/lib/get-token-client"
 
 export default function ReturnBookButton({
   borrowId,
@@ -20,9 +22,14 @@ export default function ReturnBookButton({
     setIsReturning(true)
 
     try {
-      const response = await fetch(`/api/borrows/${borrowId}`, {
-        method: "PATCH",
-      })
+      const token = await getTokenFromClient()
+      const response = await fetch(
+        `${BOOKS_API_BASE_URL}/api/borrows/${borrowId}`,
+        {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      )
       await readJsonResponse(response)
       toastManager.add({
         type: "success",

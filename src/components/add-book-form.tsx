@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { useToastManager } from "@/components/ui/toast"
 import { readJsonResponse } from "@/lib/api-response"
 import { BOOKS_API_BASE_URL } from "@/lib/book-api"
+import { getTokenFromClient } from "@/lib/get-token-client"
 
 const labelClassName = "font-serif text-[14px] leading-normal font-medium"
 
@@ -59,16 +60,17 @@ export default function AddBookForm({ userName, userEmail }: AddBookFormProps) {
         userMail: String(formData.get("userMail") || ""),
       }
 
+      const token = await getTokenFromClient()
       const res = await fetch(`${BOOKS_API_BASE_URL}/api/books`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(bookData),
       })
 
-      const data = await readJsonResponse(res)
-      console.log("Add book response:", data)
+      await readJsonResponse(res)
       form.reset()
       toastManager.add({
         title: "Book added successfully",

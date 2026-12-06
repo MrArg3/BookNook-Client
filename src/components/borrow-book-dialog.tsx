@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/dialog"
 import { useToastManager } from "@/components/ui/toast"
 import { readJsonResponse } from "@/lib/api-response"
+import { BOOKS_API_BASE_URL } from "@/lib/book-api"
+import { getTokenFromClient } from "@/lib/get-token-client"
 
 type BorrowBookDialogProps = {
   bookId: string
@@ -40,9 +42,13 @@ export default function BorrowBookDialog({
     setOpen(false)
 
     try {
-      const response = await fetch("/api/borrows", {
+      const token = await getTokenFromClient()
+      const response = await fetch(`${BOOKS_API_BASE_URL}/api/borrows`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify({ bookId }),
       })
       await readJsonResponse(response)

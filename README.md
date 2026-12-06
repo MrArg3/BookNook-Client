@@ -13,6 +13,7 @@ BookNook is a modern online book library platform where readers can explore a co
 
 - **Explore Books:** Browse the complete book collection and discover the latest arrivals.
 - **User Authentication:** Secure registration and login with email and password using Better Auth.
+- **API Authorization:** Send signed Better Auth JWTs to protect book-management and borrow operations.
 - **Password Recovery:** Reset forgotten passwords through email-based verification links.
 - **Book Management:** Add new books to the library and manage your own book listings.
 - **Book Details:** View detailed information about individual books.
@@ -134,6 +135,8 @@ For production deployment, configure the environment variables in your hosting p
 ## 🔒 Authentication & Security
 
 - Authentication and session management powered by Better Auth.
+- Better Auth issues signed JWTs for the Express API; the backend verifies them using the frontend JWKS endpoint.
+- Book writes and borrow/return routes require a Bearer token; public book-list and book-detail routes do not.
 - MongoDB-backed user and application data.
 - Protected pages and user-specific book management.
 - Email-based password recovery using Resend.

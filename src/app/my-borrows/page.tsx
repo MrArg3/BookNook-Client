@@ -6,6 +6,7 @@ import EmptyAccountState from "@/components/empty-account-state"
 import ReturnBookButton from "@/components/return-book-button"
 import { auth } from "@/lib/auth"
 import { getActiveBorrows } from "@/lib/borrows"
+import { getTokenFromServer } from "@/lib/get-token-server"
 
 export const metadata: Metadata = {
   title: "My Borrows — BookNook",
@@ -36,7 +37,12 @@ export default async function MyBorrowsPage() {
     )
   }
 
-  const borrows = await getActiveBorrows(session.user.id)
+  const token = await getTokenFromServer()
+  if (!token) {
+    throw new Error("Unable to retrieve an API token for your borrows.")
+  }
+
+  const borrows = await getActiveBorrows(token)
 
   if (borrows.length === 0) {
     return (
@@ -80,7 +86,7 @@ export default async function MyBorrowsPage() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {borrows.map((borrow) => (
-                <tr key={borrow._id.toString()} className="text-sm text-slate-700">
+                <tr key={borrow.id} className="text-sm text-slate-700">
                   <td className="px-5 py-4">
                     <Link
                       href={`/books/${borrow.bookId}`}
@@ -112,14 +118,14 @@ export default async function MyBorrowsPage() {
                     </Link>
                   </td>
                   <td className="px-5 py-4 whitespace-nowrap">
-                    {dateFormatter.format(borrow.borrowedAt)}
+                    {dateFormatter.format(new Date(borrow.borrowedAt))}
                   </td>
                   <td className="px-5 py-4 whitespace-nowrap">
-                    {dateFormatter.format(borrow.dueAt)}
+                    {dateFormatter.format(new Date(borrow.dueAt))}
                   </td>
                   <td className="px-5 py-4 text-right">
                     <ReturnBookButton
-                      borrowId={borrow._id.toString()}
+                      borrowId={borrow.id}
                       bookTitle={borrow.bookTitle}
                     />
                   </td>

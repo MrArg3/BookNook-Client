@@ -14,6 +14,8 @@ import {
 } from "@/components/ui/dialog"
 import { useToastManager } from "@/components/ui/toast"
 import { readJsonResponse } from "@/lib/api-response"
+import { BOOKS_API_BASE_URL } from "@/lib/book-api"
+import { getTokenFromClient } from "@/lib/get-token-client"
 import type { Book } from "@/lib/books"
 
 export type ManagedBook = Book & { id: string }
@@ -61,11 +63,18 @@ function EditBookDialog({
     }
 
     try {
-      const response = await fetch(`/api/my-books/${book.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedFields),
-      })
+      const token = await getTokenFromClient()
+      const response = await fetch(
+        `${BOOKS_API_BASE_URL}/api/books/${book.id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(updatedFields),
+        }
+      )
       await readJsonResponse(response)
 
       const previousTotalCopies = book.totalCopies ?? 0
@@ -230,9 +239,14 @@ export default function MyBooksManager({
     setIsDeleting(true)
 
     try {
-      const response = await fetch(`/api/my-books/${deletingBook.id}`, {
-        method: "DELETE",
-      })
+      const token = await getTokenFromClient()
+      const response = await fetch(
+        `${BOOKS_API_BASE_URL}/api/books/${deletingBook.id}`,
+        {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      )
       await readJsonResponse(response)
 
       setBooks((currentBooks) =>
