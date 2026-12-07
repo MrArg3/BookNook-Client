@@ -12,18 +12,21 @@ import "swiper/css/pagination"
 const slides = [
   {
     id: "stories",
+    image: "/hero-banner.jpg",
     eyebrow: "Pick up • Settle in • Escape",
     title: "Stories for Every Chapter",
     text: "Browse thoughtful collections, meet unfamiliar voices, and keep the books you want to revisit close at hand.",
   },
   {
     id: "classics",
+    image: "/hero-banner-2.jpeg",
     eyebrow: "Timeless • Treasured • Essential",
     title: "Classics Worth Revisiting",
     text: "From enduring masterpieces to forgotten gems, rediscover the books that have shaped generations of readers.",
   },
   {
     id: "discover",
+    image: "/hero-banner-3.jpeg",
     eyebrow: "Discover • Borrow • Delight",
     title: "Your Next Read Awaits",
     text: "Fresh arrivals and staff picks land every week, so there is always something new waiting on the shelf for you.",
@@ -42,13 +45,13 @@ export default function Hero() {
           pagination={{ clickable: true }}
           className="hero-swiper min-h-[450px]"
         >
-          {slides.map(({ id, eyebrow, title, text }) => (
+          {slides.map(({ id, image, eyebrow, title, text }) => (
             <SwiperSlide
               key={id}
               className="relative flex min-h-[450px] items-center overflow-hidden"
             >
               <Image
-                src="/hero-banner.jpg"
+                src={image}
                 alt=""
                 fill
                 sizes="100vw"

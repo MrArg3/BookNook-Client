@@ -65,7 +65,7 @@ export default function AddBookForm({ userName, userEmail }: AddBookFormProps) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+          Authorization: ` ${token}`,
         },
         body: JSON.stringify(bookData),
       })
