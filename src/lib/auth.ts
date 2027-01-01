@@ -23,10 +23,13 @@ if (!googleClientId || !googleClientSecret) {
   )
 }
 
-// Shared with the rest of the app (see lib/mongodb.ts). Creating a second,
-// never-connected client here gave Better Auth its own topology to wait on
-// during cold starts, which is what timed out on Vercel.
+// Shared with the rest of the app (see lib/mongodb.ts). Start connecting before
+// Better Auth creates indexes; otherwise the adapter's fire-and-forget index
+// setup can race with the serverless function's cold-start lifecycle.
 const client = getMongoClient()
+void client.connect().catch((error: unknown) => {
+  console.error("Failed to connect to MongoDB for Better Auth.", error)
+})
 const db = client.db("booknook")
 
 export const auth = betterAuth({
