@@ -2,17 +2,12 @@ import { betterAuth } from "better-auth"
 import { APIError, createAuthMiddleware } from "better-auth/api"
 import { jwt } from "better-auth/plugins"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
-import { MongoClient } from "mongodb"
+import { getMongoClient } from "@/lib/mongodb"
 
-const mongoUri = process.env.MONGODB_URI
 const authSecret = process.env.BETTER_AUTH_SECRET
 const authUrl = process.env.BETTER_AUTH_URL
 const googleClientId = process.env.BETTER_AUTH_GOOGLE_CLIENT_ID
 const googleClientSecret = process.env.BETTER_AUTH_GOOGLE_SECRET
-
-if (!mongoUri) {
-  throw new Error("MONGODB_URI is required to configure authentication.")
-}
 
 if (!authSecret) {
   throw new Error("BETTER_AUTH_SECRET is required to configure authentication.")
@@ -28,7 +23,10 @@ if (!googleClientId || !googleClientSecret) {
   )
 }
 
-const client = new MongoClient(mongoUri)
+// Shared with the rest of the app (see lib/mongodb.ts). Creating a second,
+// never-connected client here gave Better Auth its own topology to wait on
+// during cold starts, which is what timed out on Vercel.
+const client = getMongoClient()
 const db = client.db("booknook")
 
 export const auth = betterAuth({
