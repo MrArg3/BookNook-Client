@@ -115,12 +115,15 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `MONGODB_URI` | MongoDB connection string |
 | `BETTER_AUTH_SECRET` | Secret key for Better Auth |
 | `BETTER_AUTH_URL` | Application's base URL |
+| `BETTER_AUTH_GOOGLE_CLIENT_ID` | Google OAuth client ID |
+| `BETTER_AUTH_GOOGLE_SECRET` | Google OAuth client secret (server-side only) |
 | `RESEND_API_KEY` | Resend API key for email delivery |
 | `RESEND_FROM_EMAIL` | Verified sender email address |
 
 **Important:** Never expose secret keys or database credentials. Keep them in environment variables and never commit your `.env.local` file to GitHub.
 
 For production deployment, configure the environment variables in your hosting provider and update `BETTER_AUTH_URL` to your deployed website URL.
+Set the Google OAuth authorized redirect URI to `${BETTER_AUTH_URL}/api/auth/callback/google`.
 
 ## 📜 Available Scripts
 

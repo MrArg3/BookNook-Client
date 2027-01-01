@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import LoginForm from "@/components/login-form"
-import GoogleIcon from "@/components/google-icon"
+import GoogleSignInButton from "@/components/google-sign-in-button"
 
 export const metadata: Metadata = {
   title: "Login — BookNook",
@@ -33,13 +33,7 @@ export default function LoginPage() {
         </p>
 
         <div className="mt-6 flex justify-center">
-          <button
-            type="button"
-            className="inline-flex h-10 items-center gap-2.5 rounded-lg border border-[#d1d5db] bg-white px-4 text-[15px] font-medium text-[#1f2937] shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]"
-          >
-            <GoogleIcon />
-            Continue with Google
-          </button>
+          <GoogleSignInButton className="inline-flex h-10 items-center gap-2.5 rounded-lg border border-[#d1d5db] bg-white px-4 text-[15px] font-medium text-[#1f2937] shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B21F0]" />
         </div>
 
         <div className="relative mt-8 flex items-center justify-center">

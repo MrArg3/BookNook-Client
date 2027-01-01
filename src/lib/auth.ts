@@ -7,6 +7,8 @@ import { MongoClient } from "mongodb"
 const mongoUri = process.env.MONGODB_URI
 const authSecret = process.env.BETTER_AUTH_SECRET
 const authUrl = process.env.BETTER_AUTH_URL
+const googleClientId = process.env.BETTER_AUTH_GOOGLE_CLIENT_ID
+const googleClientSecret = process.env.BETTER_AUTH_GOOGLE_SECRET
 
 if (!mongoUri) {
   throw new Error("MONGODB_URI is required to configure authentication.")
@@ -18,6 +20,12 @@ if (!authSecret) {
 
 if (!authUrl) {
   throw new Error("BETTER_AUTH_URL is required to configure authentication.")
+}
+
+if (!googleClientId || !googleClientSecret) {
+  throw new Error(
+    "BETTER_AUTH_GOOGLE_CLIENT_ID and BETTER_AUTH_GOOGLE_SECRET are required for Google sign-in."
+  )
 }
 
 const client = new MongoClient(mongoUri)
@@ -49,6 +57,12 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 6,
    
+  },
+  socialProviders: {
+    google: {
+      clientId: googleClientId,
+      clientSecret: googleClientSecret,
+    },
   },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
